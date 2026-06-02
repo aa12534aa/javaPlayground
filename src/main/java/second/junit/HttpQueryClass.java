@@ -42,4 +42,34 @@ public class HttpQueryClass {
         }
         return result;
     }
+
+    public String query(String s) {
+        String result = "none";
+        CloseableHttpClient httpclient = HttpClients.createDefault();
+        HttpGet request = new HttpGet("https://api.gios.gov.pl/pjp-api/rest/station/findAll");
+
+        // add request headers
+        request.addHeader("custom-key", "programming");
+
+        try (CloseableHttpResponse response = httpclient.execute(request)) {
+
+            // Get HttpResponse Status
+            System.out.println(response.getStatusLine().toString());
+
+            HttpEntity entity = response.getEntity();
+            Header headers = entity.getContentType();
+            System.out.println(headers);
+
+            if (entity != null) {
+                // return it as a String
+                result = EntityUtils.toString(entity);
+                System.out.println(result);
+            }
+        } catch (ClientProtocolException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return result;
+    }
 }

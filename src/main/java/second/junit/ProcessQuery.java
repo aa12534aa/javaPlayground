@@ -1,7 +1,5 @@
 package second.junit;
 
-import java.util.Locale;
-
 public class ProcessQuery {
 
     HttpQueryClass queryClass;
@@ -11,7 +9,11 @@ public class ProcessQuery {
     }
 
     public String process() {
-        return queryClass.query().toUpperCase();
+        return queryClass.query();
+    }
+
+    public String process(String s) {
+        return queryClass.query("cos").toUpperCase() + s;
     }
 
 }
