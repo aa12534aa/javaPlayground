@@ -27,6 +27,9 @@ public class Person implements IPerson {
     @Override
     public IPerson sayHelloToFriends() {
         // ToDo
+        for (Person friend : this.friends) {
+            System.out.println("Hello " + friend.name);
+        }
         return this;
     }
 
