@@ -1,9 +1,8 @@
 {
+  "refId" : 1,
   "id" : 0,
   "firstName" : "Jan",
-  "lastName" : "Polak-137114112",
-  "salary" : 200,
-  "pesel" : 857241098,
+  "lastName" : "Polak-1637683508",
   "address" : {
     "id" : 0,
     "street" : "poznanska",
@@ -12,13 +11,13 @@
     "houseNr" : null,
     "postcode" : "99090"
   },
+  "birthDate" : null,
   "managers" : [ ],
   "subworkers" : [ {
+    "refId" : 2,
     "id" : 0,
     "firstName" : "Roman",
-    "lastName" : "Polak-734308257",
-    "salary" : 100,
-    "pesel" : 1769681312,
+    "lastName" : "Polak1059098808",
     "address" : {
       "id" : 0,
       "street" : "poznanska",
@@ -27,7 +26,10 @@
       "houseNr" : null,
       "postcode" : "99090"
     },
-    "managers" : [ ],
-    "subworkers" : [ ]
-  } ]
+    "birthDate" : null,
+    "managers" : [ 1 ],
+    "subworkers" : [ ],
+    "wynagrodzenie" : 100
+  } ],
+  "wynagrodzenie" : 200
 }
