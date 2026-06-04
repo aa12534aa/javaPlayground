@@ -14,14 +14,6 @@
     </properties>
 
     <build>
-        <resources>
-            <resource>
-                <directory>src</directory>
-                <includes>
-                    <include>META-INF/persistence.xml</include>
-                </includes>
-            </resource>
-        </resources>
         <finalName>${project.artifactId}-${project.version}</finalName>
         <plugins>
             <plugin>
@@ -114,7 +106,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <version>42.1.1</version>
+            <version>42.6.0</version>
         </dependency>
 
     </dependencies>

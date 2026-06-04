@@ -1,6 +1,8 @@
 package hibernate.model;
 
 import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 
@@ -24,6 +26,14 @@ public class Employee {
 
     @Column(name = "PESEL", nullable = false, unique = true)
     private int pesel;
+
+    @ElementCollection
+    @Column(name = "phones")
+    private List<String> phones = new ArrayList<>();
+
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinColumn(name="address_id")
+    Address address;
 
     public Employee() {}
 
@@ -65,6 +75,19 @@ public class Employee {
 
     public void setPesel(int pesel) {
         this.pesel = pesel;
+    }
+
+    public Address getAddress() {
+        return this.address;
+    }
+
+    public void setAddress() {
+        Address address = new Address();
+        address.setStreet("morel");
+        address.setCity("poznan");
+        address.setNr("21");
+        address.setPostcode("62-08");
+        this.address = address;
     }
 
     public static Employee copyEmployee(Employee emp) {

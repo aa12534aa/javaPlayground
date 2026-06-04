@@ -1,5 +1,6 @@
 package hibernate;
 
+import hibernate.model.Address;
 import hibernate.model.Employee;
 import hibernate.queries.Queries;
 import org.hibernate.Session;
@@ -47,11 +48,59 @@ class Manager {
 
             //changeFirstGuyToNowak(session);
             employee.setLastName("NowakPRE" + new Random().nextInt()); // No SQL needed
+            session.flush();
+            session.refresh(employee);
+            employee.setLastName("NowakPRE" + new Random().nextInt()); // No SQL needed
 
             //Commit transaction to database
             session.getTransaction().commit();
 
             System.out.println("Done");
+
+            for (int i = 1; i < 10; i++) {
+                session.save(Employee.copyEmployee(emp));
+            }
+
+            session.getTransaction().begin();
+            Employee employee1 = session.get(Employee.class, 1);
+
+            session.getTransaction().commit();
+
+            session.clear();
+
+            session.getTransaction().begin();
+
+            employee1 = session.get(Employee.class, 1);
+            Address add = employee1.getAddress();
+            System.out.println(add.getCity());
+
+            session.getTransaction().commit();
+
+            session.beginTransaction();
+
+            Queries q = new Queries(session);
+
+            List<Employee> allEmployees = q.getThemAll();
+            for (Employee e : allEmployees) {
+                System.out.println("-> ID: " + e.getId() + ", Imię: " + e.getFirstName() + ", Nazwisko: " + e.getLastName());
+            }
+
+            List<Employee> nowaks = q.getEmployeeByName("Nowak");
+            for (Employee e : nowaks) {
+                System.out.println("-> Znaleziono: " + e.getFirstName() + " " + e.getLastName());
+            }
+
+            List<Employee> page1 = Queries.getAllEmployeeByPage(1, session);
+            for (Employee e : page1) {
+                System.out.println("-> [Strona 1] Pracownik ID: " + e.getId() + " - " + e.getLastName());
+            }
+
+            List<Employee> page2 = Queries.getAllEmployeeByPage(2, session);
+            for (Employee e : page2) {
+                System.out.println("-> [Strona 2] Pracownik ID: " + e.getId() + " - " + e.getLastName());
+            }
+
+            session.getTransaction().commit();
 
             session.close();
 
@@ -70,6 +119,7 @@ class Manager {
         emp.setLastName("Polak" + new Random().nextInt());
         emp.setSalary(100);
         emp.setPesel(new Random().nextInt());
+        emp.setAddress();
         return emp;
     }
 
