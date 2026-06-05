@@ -1,4 +1,5 @@
-variable: ${PATH}
+variable: "moja/testowa/sciezka"
+PATH: "moja/testowa/sciezka"
 name: test-YAML
 environment: testing
 enabled: false

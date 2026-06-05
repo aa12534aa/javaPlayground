@@ -22,5 +22,8 @@ public class MainApp {
         System.out.println(config.getEnvironment());
         System.out.println(config.getServers().length);
 
+        helloWorld.setMessage("Hello Printer!");
+        Printer printer = context.getBean(Printer.class);
+        printer.printHello();
     }
 }

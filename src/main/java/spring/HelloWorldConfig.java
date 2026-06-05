@@ -2,7 +2,9 @@ package spring;
 
 import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 
+@ComponentScan
 @SpringBootConfiguration
 public class HelloWorldConfig {
 
@@ -16,4 +18,6 @@ public class HelloWorldConfig {
         return new YAMLConfig();
     }
 
+    @Bean
+    public Printer printer() { return new Printer(); }
 }
