@@ -6,12 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.lang.NonNull;
 import org.springframework.ui.Model;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.view.RedirectView;
-import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
@@ -67,9 +63,18 @@ public class SellerController {
         return sellerService.getBestSeller().get();
     }
 
-    @GetMapping(value = "/seller/{id}", produces = MediaType.APPLICATION_ATOM_XML_VALUE)
+    @GetMapping(value = "/seller/{id}", produces = MediaType.APPLICATION_XML_VALUE)
     @ResponseBody
-    public Seller getByPublicId(@PathVariable("id") Integer publicId) {
-        return sellerService.getSellerById(publicId).get();
+    public ResponseEntity<Seller> getSellerByPublicId(@PathVariable("id") Integer publicId) {
+        Optional<Seller> seller = sellerService.getSellerById(publicId);
+        if(seller.isPresent()) {
+            return ResponseEntity.ok(seller.get());
+        } else
+            return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping(value = "/seller/{id}/sumOfProducts")
+    public Long getSumOfProducts(@PathVariable("id") Integer sellerId) {
+        return sellerService.sumPriceOfProducts(sellerId);
     }
 }

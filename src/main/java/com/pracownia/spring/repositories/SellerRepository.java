@@ -13,5 +13,9 @@ public interface SellerRepository extends CrudRepository<Seller, Integer> {
 
     Integer countProductsById(Integer id);
 
+    @Query("SELECT p FROM Seller s JOIN s.productsOb p WHERE s.id = :id")
     List<Product> getProductsById(int id);
+
+    @Query("SELECT SUM(p.price) FROM Seller s JOIN s.productsOb p WHERE s.id = :id")
+    Long countSumOfProductCosts(Integer id);
 }

@@ -68,4 +68,8 @@ public class SellerServiceImpl implements SellerService {
         return sellerRepository.findById(maxId);
     }
 
+    @Override
+    public Long sumPriceOfProducts(Integer sellerId) {
+        return sellerRepository.countSumOfProductCosts(sellerId);
+    }
 }

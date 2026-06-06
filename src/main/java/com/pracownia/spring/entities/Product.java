@@ -3,8 +3,12 @@ package com.pracownia.spring.entities;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import org.joda.time.DateTime;
+import org.springframework.validation.annotation.Validated;
 
 import javax.persistence.*;
+import javax.validation.constraints.DecimalMax;
+import javax.validation.constraints.Max;
+import javax.validation.constraints.NotBlank;
 import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
@@ -25,9 +29,11 @@ public class Product {
     private String productId;
 
     @Column
+    @NotBlank
     private String name;
 
     @Column
+    @DecimalMax(value = "100.00")
     private BigDecimal price;
 
     @Column(length = 1000)
